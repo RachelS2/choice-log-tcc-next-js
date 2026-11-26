@@ -500,8 +500,8 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 7.10.0
-   * Query Engine version: 0edf323efd1d98336f3f0a68684b56f689b900d3
+   * Prisma Client JS version: 7.10.1
+   * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
    */
   export type PrismaVersion = {
     client: string
@@ -20959,6 +20959,9 @@ export namespace Prisma {
     updatedAt: Date | null
     emailVerified: boolean | null
     incomeRange: $Enums.IncomeRange | null
+    privacyPolicyAcceptedVersion: string | null
+    privacyPolicyAcceptedAt: Date | null
+    ageDeclaredAt: Date | null
   }
 
   export type UserMaxAggregateOutputType = {
@@ -20970,6 +20973,9 @@ export namespace Prisma {
     updatedAt: Date | null
     emailVerified: boolean | null
     incomeRange: $Enums.IncomeRange | null
+    privacyPolicyAcceptedVersion: string | null
+    privacyPolicyAcceptedAt: Date | null
+    ageDeclaredAt: Date | null
   }
 
   export type UserCountAggregateOutputType = {
@@ -20981,6 +20987,9 @@ export namespace Prisma {
     updatedAt: number
     emailVerified: number
     incomeRange: number
+    privacyPolicyAcceptedVersion: number
+    privacyPolicyAcceptedAt: number
+    ageDeclaredAt: number
     _all: number
   }
 
@@ -20994,6 +21003,9 @@ export namespace Prisma {
     updatedAt?: true
     emailVerified?: true
     incomeRange?: true
+    privacyPolicyAcceptedVersion?: true
+    privacyPolicyAcceptedAt?: true
+    ageDeclaredAt?: true
   }
 
   export type UserMaxAggregateInputType = {
@@ -21005,6 +21017,9 @@ export namespace Prisma {
     updatedAt?: true
     emailVerified?: true
     incomeRange?: true
+    privacyPolicyAcceptedVersion?: true
+    privacyPolicyAcceptedAt?: true
+    ageDeclaredAt?: true
   }
 
   export type UserCountAggregateInputType = {
@@ -21016,6 +21031,9 @@ export namespace Prisma {
     updatedAt?: true
     emailVerified?: true
     incomeRange?: true
+    privacyPolicyAcceptedVersion?: true
+    privacyPolicyAcceptedAt?: true
+    ageDeclaredAt?: true
     _all?: true
   }
 
@@ -21100,6 +21118,9 @@ export namespace Prisma {
     updatedAt: Date
     emailVerified: boolean
     incomeRange: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion: string | null
+    privacyPolicyAcceptedAt: Date | null
+    ageDeclaredAt: Date | null
     _count: UserCountAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
@@ -21128,6 +21149,9 @@ export namespace Prisma {
     updatedAt?: boolean
     emailVerified?: boolean
     incomeRange?: boolean
+    privacyPolicyAcceptedVersion?: boolean
+    privacyPolicyAcceptedAt?: boolean
+    ageDeclaredAt?: boolean
     accounts?: boolean | User$accountsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     consumptions?: boolean | User$consumptionsArgs<ExtArgs>
@@ -21146,6 +21170,9 @@ export namespace Prisma {
     updatedAt?: boolean
     emailVerified?: boolean
     incomeRange?: boolean
+    privacyPolicyAcceptedVersion?: boolean
+    privacyPolicyAcceptedAt?: boolean
+    ageDeclaredAt?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -21157,6 +21184,9 @@ export namespace Prisma {
     updatedAt?: boolean
     emailVerified?: boolean
     incomeRange?: boolean
+    privacyPolicyAcceptedVersion?: boolean
+    privacyPolicyAcceptedAt?: boolean
+    ageDeclaredAt?: boolean
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -21168,9 +21198,12 @@ export namespace Prisma {
     updatedAt?: boolean
     emailVerified?: boolean
     incomeRange?: boolean
+    privacyPolicyAcceptedVersion?: boolean
+    privacyPolicyAcceptedAt?: boolean
+    ageDeclaredAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "image" | "createdAt" | "updatedAt" | "emailVerified" | "incomeRange", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "image" | "createdAt" | "updatedAt" | "emailVerified" | "incomeRange" | "privacyPolicyAcceptedVersion" | "privacyPolicyAcceptedAt" | "ageDeclaredAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     sessions?: boolean | User$sessionsArgs<ExtArgs>
@@ -21202,6 +21235,9 @@ export namespace Prisma {
       updatedAt: Date
       emailVerified: boolean
       incomeRange: $Enums.IncomeRange
+      privacyPolicyAcceptedVersion: string | null
+      privacyPolicyAcceptedAt: Date | null
+      ageDeclaredAt: Date | null
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -21639,6 +21675,9 @@ export namespace Prisma {
     readonly updatedAt: FieldRef<"User", 'DateTime'>
     readonly emailVerified: FieldRef<"User", 'Boolean'>
     readonly incomeRange: FieldRef<"User", 'IncomeRange'>
+    readonly privacyPolicyAcceptedVersion: FieldRef<"User", 'String'>
+    readonly privacyPolicyAcceptedAt: FieldRef<"User", 'DateTime'>
+    readonly ageDeclaredAt: FieldRef<"User", 'DateTime'>
   }
     
 
@@ -23414,7 +23453,10 @@ export namespace Prisma {
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     emailVerified: 'emailVerified',
-    incomeRange: 'incomeRange'
+    incomeRange: 'incomeRange',
+    privacyPolicyAcceptedVersion: 'privacyPolicyAcceptedVersion',
+    privacyPolicyAcceptedAt: 'privacyPolicyAcceptedAt',
+    ageDeclaredAt: 'ageDeclaredAt'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -24623,6 +24665,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     emailVerified?: BoolFilter<"User"> | boolean
     incomeRange?: EnumIncomeRangeFilter<"User"> | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: StringNullableFilter<"User"> | string | null
+    privacyPolicyAcceptedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    ageDeclaredAt?: DateTimeNullableFilter<"User"> | Date | string | null
     accounts?: AccountListRelationFilter
     sessions?: SessionListRelationFilter
     consumptions?: ConsumptionListRelationFilter
@@ -24640,6 +24685,9 @@ export namespace Prisma {
     updatedAt?: SortOrder
     emailVerified?: SortOrder
     incomeRange?: SortOrder
+    privacyPolicyAcceptedVersion?: SortOrderInput | SortOrder
+    privacyPolicyAcceptedAt?: SortOrderInput | SortOrder
+    ageDeclaredAt?: SortOrderInput | SortOrder
     accounts?: AccountOrderByRelationAggregateInput
     sessions?: SessionOrderByRelationAggregateInput
     consumptions?: ConsumptionOrderByRelationAggregateInput
@@ -24660,6 +24708,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     emailVerified?: BoolFilter<"User"> | boolean
     incomeRange?: EnumIncomeRangeFilter<"User"> | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: StringNullableFilter<"User"> | string | null
+    privacyPolicyAcceptedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    ageDeclaredAt?: DateTimeNullableFilter<"User"> | Date | string | null
     accounts?: AccountListRelationFilter
     sessions?: SessionListRelationFilter
     consumptions?: ConsumptionListRelationFilter
@@ -24677,6 +24728,9 @@ export namespace Prisma {
     updatedAt?: SortOrder
     emailVerified?: SortOrder
     incomeRange?: SortOrder
+    privacyPolicyAcceptedVersion?: SortOrderInput | SortOrder
+    privacyPolicyAcceptedAt?: SortOrderInput | SortOrder
+    ageDeclaredAt?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
@@ -24694,6 +24748,9 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     emailVerified?: BoolWithAggregatesFilter<"User"> | boolean
     incomeRange?: EnumIncomeRangeWithAggregatesFilter<"User"> | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: StringNullableWithAggregatesFilter<"User"> | string | null
+    privacyPolicyAcceptedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    ageDeclaredAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   }
 
   export type VerificationWhereInput = {
@@ -25787,6 +25844,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionCreateNestedManyWithoutUserInput
@@ -25804,6 +25864,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionUncheckedCreateNestedManyWithoutUserInput
@@ -25821,6 +25884,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUpdateManyWithoutUserNestedInput
@@ -25838,6 +25904,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUncheckedUpdateManyWithoutUserNestedInput
@@ -25855,6 +25924,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
   }
 
   export type UserUpdateManyMutationInput = {
@@ -25866,6 +25938,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type UserUncheckedUpdateManyInput = {
@@ -25877,6 +25952,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type VerificationCreateInput = {
@@ -26905,6 +26983,9 @@ export namespace Prisma {
     updatedAt?: SortOrder
     emailVerified?: SortOrder
     incomeRange?: SortOrder
+    privacyPolicyAcceptedVersion?: SortOrder
+    privacyPolicyAcceptedAt?: SortOrder
+    ageDeclaredAt?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -26916,6 +26997,9 @@ export namespace Prisma {
     updatedAt?: SortOrder
     emailVerified?: SortOrder
     incomeRange?: SortOrder
+    privacyPolicyAcceptedVersion?: SortOrder
+    privacyPolicyAcceptedAt?: SortOrder
+    ageDeclaredAt?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
@@ -26927,6 +27011,9 @@ export namespace Prisma {
     updatedAt?: SortOrder
     emailVerified?: SortOrder
     incomeRange?: SortOrder
+    privacyPolicyAcceptedVersion?: SortOrder
+    privacyPolicyAcceptedAt?: SortOrder
+    ageDeclaredAt?: SortOrder
   }
 
   export type EnumIncomeRangeWithAggregatesFilter<$PrismaModel = never> = {
@@ -28533,6 +28620,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionCreateNestedManyWithoutUserInput
@@ -28549,6 +28639,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionUncheckedCreateNestedManyWithoutUserInput
@@ -28680,6 +28773,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUpdateManyWithoutUserNestedInput
@@ -28696,6 +28792,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUncheckedUpdateManyWithoutUserNestedInput
@@ -29074,6 +29173,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionCreateNestedManyWithoutUserInput
@@ -29090,6 +29192,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionUncheckedCreateNestedManyWithoutUserInput
@@ -29152,6 +29257,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUpdateManyWithoutUserNestedInput
@@ -29168,6 +29276,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUncheckedUpdateManyWithoutUserNestedInput
@@ -29647,6 +29758,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     goals?: GoalCreateNestedManyWithoutUserInput
@@ -29663,6 +29777,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     goals?: GoalUncheckedCreateNestedManyWithoutUserInput
@@ -29823,6 +29940,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     goals?: GoalUpdateManyWithoutUserNestedInput
@@ -29839,6 +29959,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     goals?: GoalUncheckedUpdateManyWithoutUserNestedInput
@@ -30059,6 +30182,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountCreateNestedManyWithoutUserInput
     sessions?: SessionCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionCreateNestedManyWithoutUserInput
@@ -30075,6 +30201,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionUncheckedCreateNestedManyWithoutUserInput
@@ -30181,6 +30310,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUpdateManyWithoutUserNestedInput
     sessions?: SessionUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUpdateManyWithoutUserNestedInput
@@ -30197,6 +30329,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUncheckedUpdateManyWithoutUserNestedInput
@@ -30524,6 +30659,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     sessions?: SessionCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionCreateNestedManyWithoutUserInput
     goals?: GoalCreateNestedManyWithoutUserInput
@@ -30540,6 +30678,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionUncheckedCreateNestedManyWithoutUserInput
     goals?: GoalUncheckedCreateNestedManyWithoutUserInput
@@ -30572,6 +30713,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     sessions?: SessionUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUpdateManyWithoutUserNestedInput
     goals?: GoalUpdateManyWithoutUserNestedInput
@@ -30588,6 +30732,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUncheckedUpdateManyWithoutUserNestedInput
     goals?: GoalUncheckedUpdateManyWithoutUserNestedInput
@@ -30604,6 +30751,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionCreateNestedManyWithoutUserInput
     goals?: GoalCreateNestedManyWithoutUserInput
@@ -30620,6 +30770,9 @@ export namespace Prisma {
     updatedAt: Date | string
     emailVerified?: boolean
     incomeRange?: $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: string | null
+    privacyPolicyAcceptedAt?: Date | string | null
+    ageDeclaredAt?: Date | string | null
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     consumptions?: ConsumptionUncheckedCreateNestedManyWithoutUserInput
     goals?: GoalUncheckedCreateNestedManyWithoutUserInput
@@ -30652,6 +30805,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUpdateManyWithoutUserNestedInput
     goals?: GoalUpdateManyWithoutUserNestedInput
@@ -30668,6 +30824,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
     incomeRange?: EnumIncomeRangeFieldUpdateOperationsInput | $Enums.IncomeRange
+    privacyPolicyAcceptedVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    privacyPolicyAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ageDeclaredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     consumptions?: ConsumptionUncheckedUpdateManyWithoutUserNestedInput
     goals?: GoalUncheckedUpdateManyWithoutUserNestedInput

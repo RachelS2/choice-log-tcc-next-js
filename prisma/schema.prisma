@@ -228,6 +228,12 @@ model User {
   emailVerified Boolean     @default(false)
   incomeRange   IncomeRange @default(PREFER_NOT_TO_SAY)
 
+  // Registro do aceite da Política de Privacidade e da declaração de idade.
+  // Preenchidos pelo servidor no cadastro (src/lib/auth.ts); nulos para contas anteriores ao aceite.
+  privacyPolicyAcceptedVersion String?   @db.VarChar(20)
+  privacyPolicyAcceptedAt      DateTime?
+  ageDeclaredAt                DateTime?
+
   accounts      Account[]
   sessions      Session[]
 

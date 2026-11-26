@@ -1,5 +1,10 @@
 import { Auth, betterAuth, BetterAuthOptions } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import {
+    signUpConsentDatabaseHooks,
+    signUpConsentHooks,
+    signUpConsentUserFields,
+} from "./auth-consent";
 import { prisma } from "./prisma";
 import { Resend } from "resend";
 import ForgotPasswordEmail from "@/components/emails/forgot-password-email";
@@ -45,7 +50,13 @@ export const auth = betterAuth({
         updateAge: 60 * 60 * 24, // Refresh session every 1 day
     },
 
+    // Aceite obrigatório da Política de Privacidade e declaração de idade (18+).
+    // Detalhes em src/lib/auth-consent.ts.
+    hooks: signUpConsentHooks,
+    databaseHooks: signUpConsentDatabaseHooks,
+
     user: {
+        additionalFields: signUpConsentUserFields,
         changeEmail: {
             enabled: true,
 

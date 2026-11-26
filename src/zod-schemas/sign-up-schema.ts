@@ -34,17 +34,34 @@ export const passwordSchema: z.ZodString = z
 
 
 // Schema para validação do formulário de cadastro de usuário:
+// Checkboxes obrigatórios: só o valor booleano true é aceito.
+export const acceptPrivacyPolicySchema: z.ZodBoolean = z
+  .boolean()
+  .refine((value) => value === true, {
+    message: "Você precisa ler e aceitar a Política de Privacidade para criar a conta.",
+  });
+
+export const declaresLegalAgeSchema: z.ZodBoolean = z
+  .boolean()
+  .refine((value) => value === true, {
+    message: "O ChoiceLog é destinado a pessoas com 18 anos ou mais.",
+  });
+
 export const signUpSchema: z.ZodObject<{
   email: z.ZodEmail;
   username: z.ZodString;
   password: z.ZodString;
   confirmPassword: z.ZodString;
+  acceptPrivacyPolicy: z.ZodBoolean;
+  declaresLegalAge: z.ZodBoolean;
 }, z.core.$strip> = z
   .object({
     email: z.email("Formato de e-mail inválido."),
     username: userNameSchema,
     password: passwordSchema,
     confirmPassword: z.string().nonempty("Confirmação de senha é obrigatória."),
+    acceptPrivacyPolicy: acceptPrivacyPolicySchema,
+    declaresLegalAge: declaresLegalAgeSchema,
   })
   .superRefine((data, ctx) => {
     const passwordCheck = passwordSchema.safeParse(data.password);

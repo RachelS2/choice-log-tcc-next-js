@@ -11,7 +11,10 @@ const columns = [
   },
   {
     title: "ChoiceLog",
-    links: [{ label: "Sobre", href: "/about" }],
+    links: [
+      { label: "Sobre", href: "/about" },
+      { label: "Política de Privacidade", href: "/privacidade" },
+    ],
   },
 ];
 

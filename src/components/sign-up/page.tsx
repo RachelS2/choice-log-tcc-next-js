@@ -6,7 +6,13 @@ import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
-import { FieldError, useForm, UseFormRegister } from "react-hook-form";
+import { Control, Controller, FieldError, useForm, UseFormRegister } from "react-hook-form";
+import { Checkbox } from "../ui/checkbox";
+import {
+    CURRENT_PRIVACY_POLICY_VERSION,
+    PRIVACY_POLICY_PATH,
+    SIGN_UP_CONSENT_ERRORS,
+} from "@/lib/privacy-policy";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { AuthFormStateModel } from "@/models/auth/auth-form-state-model";
@@ -67,6 +73,53 @@ function createLabelsAndInputs(
     );
 }
 
+type ConsentField = "acceptPrivacyPolicy" | "declaresLegalAge";
+
+function ConsentCheckbox({
+    name,
+    control,
+    error,
+    children,
+}: {
+    name: ConsentField;
+    control: Control<SignUpSchemaType>;
+    error: FieldError | undefined;
+    children: React.ReactNode;
+}) {
+    const errorId = `${name}-error`;
+    return (
+        <div className="space-y-1">
+            <Controller
+                name={name}
+                control={control}
+                render={({ field }) => (
+                    <div className="flex items-start gap-3">
+                        <Checkbox
+                            id={name}
+                            ref={field.ref}
+                            checked={field.value}
+                            onCheckedChange={(checked) => field.onChange(checked === true)}
+                            onBlur={field.onBlur}
+                            aria-invalid={!!error}
+                            aria-describedby={error ? errorId : undefined}
+                            className="mt-0.5"
+                        />
+                        <Label
+                            htmlFor={name}
+                            className="block text-sm font-normal leading-snug text-neutral-700"
+                        >
+                            {children}
+                        </Label>
+                    </div>
+                )}
+            />
+            <p id={errorId} className="max-w-full break-words text-sm text-red-500">
+                {error?.message}
+            </p>
+        </div>
+    );
+}
+
 export default function SignUpForm() {
     const [emailSent, setEmailSent] = useState(false);
     const [email, setEmail] = useState("your e-mail address");
@@ -74,6 +127,7 @@ export default function SignUpForm() {
     const initialState: AuthFormStateModel = { message: null, errors: {} };
     const {
         register,
+        control,
         handleSubmit,
         formState: { errors }
     } = useForm<SignUpSchemaType>({
@@ -83,6 +137,9 @@ export default function SignUpForm() {
             username: initialState?.fields_values?.username ?? "",
             password: initialState?.fields_values?.password ?? "",
             confirmPassword: initialState?.fields_values?.confirmPassword ?? "",
+            // Caixas de aceite sempre começam desmarcadas.
+            acceptPrivacyPolicy: false,
+            declaresLegalAge: false,
         },
     });
 
@@ -91,11 +148,18 @@ export default function SignUpForm() {
     async function handleOnSubmit(signUpData: SignUpSchemaType) {
         setIsSubmitting(true);
         // await fetch("/api/dev/delete-all-users", { method: "DELETE" }); // TODO: Remove this row later
-        await authClient.signUp.email({
+        // Os campos de aceite não são colunas do usuário, então não constam do
+        // tipo gerado pelo cliente do Better Auth; são enviados no corpo e
+        // validados novamente no servidor (src/lib/auth-consent.ts).
+        const signUpBody = {
             email: signUpData.email,
             name: signUpData.username,
             password: signUpData.password,
-        }, {
+            acceptPrivacyPolicy: signUpData.acceptPrivacyPolicy,
+            declaresLegalAge: signUpData.declaresLegalAge,
+            privacyPolicyVersion: CURRENT_PRIVACY_POLICY_VERSION,
+        } as Parameters<typeof authClient.signUp.email>[0];
+        await authClient.signUp.email(signUpBody, {
 
             onSuccess: () => {
                 toast.success("Cadastro realizado com sucesso!", { description: "Faça login para começar." })
@@ -105,9 +169,15 @@ export default function SignUpForm() {
             onError: (ctx) => {
                 let message: string = "";
                 let description: string = "";
+                const consentError = Object.values(SIGN_UP_CONSENT_ERRORS)
+                    .find((consent) => consent.code === ctx.error.code);
                 if (ctx.error.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
                     message = "Usuário já existe";
                     description = "Tente fazer login em vez disso.";
+                }
+                else if (consentError) {
+                    message = "Não foi possível concluir o cadastro.";
+                    description = consentError.message;
                 }
                 else {
                     message = "Ocorreu um erro durante o cadastro.";
@@ -148,6 +218,34 @@ export default function SignUpForm() {
                             {createLabelsAndInputs("password", "Mínimo de 8 caracteres", Lock, errors.password, register)}
 
                             {createLabelsAndInputs("confirmPassword", "Confirme sua senha", Lock, errors.confirmPassword, register)}
+
+                            {/* ACEITE DA POLÍTICA E DECLARAÇÃO DE IDADE */}
+                            <div className="space-y-3">
+                                <ConsentCheckbox
+                                    name="acceptPrivacyPolicy"
+                                    control={control}
+                                    error={errors.acceptPrivacyPolicy}
+                                >
+                                    Li e concordo com a{" "}
+                                    <Link
+                                        href={PRIVACY_POLICY_PATH}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-medium text-blue-600 underline hover:text-blue-700"
+                                    >
+                                        Política de Privacidade
+                                    </Link>
+                                    .
+                                </ConsentCheckbox>
+
+                                <ConsentCheckbox
+                                    name="declaresLegalAge"
+                                    control={control}
+                                    error={errors.declaresLegalAge}
+                                >
+                                    Declaro ter 18 anos ou mais.
+                                </ConsentCheckbox>
+                            </div>
 
                             {/* </div> */}
 

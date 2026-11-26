@@ -298,7 +298,7 @@ export async function updateConsumptionRepository(
     rating: updatedConsumption.rating,
     details: updatedConsumption.details,
     price: updatedConsumption.price,
-    wouldBuyAgain: updatedConsumption.wouldBuyAgain ?? false,
+    wouldBuyAgain: updatedConsumption.wouldBuyAgain,
 
     createdAt: updatedConsumption.createdAt,
     updatedAt: updatedConsumption.updatedAt,

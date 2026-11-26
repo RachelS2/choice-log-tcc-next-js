@@ -3,7 +3,7 @@ import { ConsumptionInfluenceModel, ConsumptionReasonModel, ReadConsumptionModel
 import { ActiveFilterChip } from "@/components/ui/choicelog-chips";
 import { CategoryModel } from "@/models/dashboard/items";
 import { createCategoryChip, createConsumptionInfluenceChip, createConsumptionReasonChip, createCustomPeriodChip, createSearchChip, createTypeChip } from "./chips-utils";
-import { PeriodFilter, periodStart } from "./consumption-filters-utils";
+import { endOfDay, PeriodFilter, periodStart, startOfDay } from "./consumption-filters-utils";
 
 
 export interface AnalyticsFilterState {
@@ -42,12 +42,31 @@ export function filterAnalyticalConsumptions(
     filters: AnalyticsFilterState
 ): ReadConsumptionModel[] {
     const start = periodStart(filters.period);
+
+    const customFrom =
+        filters.period === "custom" && filters.from
+            ? startOfDay(filters.from)
+            : null;
+
+    const customTo =
+        filters.period === "custom" && filters.to
+            ? endOfDay(filters.to)
+            : null;
+
     return consumptions.filter((consumption) => {
 
         // Period
         const date = new Date(consumption.date);
 
         if (start && date < start) {
+            return false;
+        }
+
+        if (customFrom && date < customFrom) {
+            return false;
+        }
+
+        if (customTo && date > customTo) {
             return false;
         }
 

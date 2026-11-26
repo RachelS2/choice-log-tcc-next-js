@@ -85,13 +85,13 @@ export function periodStart(period: PeriodFilter): Date | null {
     }
 }
 
-function startOfDay(date: Date) {
+export function startOfDay(date: Date) {
     const result = new Date(date);
     result.setHours(0, 0, 0, 0);
     return result;
 }
 
-function endOfDay(date: Date) {
+export function endOfDay(date: Date) {
     const result = new Date(date);
     result.setHours(23, 59, 59, 999);
     return result;

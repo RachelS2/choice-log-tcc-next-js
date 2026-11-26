@@ -1,30 +1,10 @@
 import {
-    AnalyticsDataModel, AnalyticsFiltersModel, NegativeAspectSpendingModel, BuyAgainByCategoryModel,
+    AnalyticsDataModel, AnalyticsFiltersModel, NegativeAspectSpendingModel,
     CategoryValue, InfluenceData, InfluenceSatisfactionModel, ReasonPerformanceModel, SatisfactionOverTimeModel,
     ExpensesByCategoryModel, SpendingSatisfactionPointModel, AnalyticsTimeGranularity
 } from "@/models/dashboard/analytics";
 import { ReadConsumptionModel } from "@/models/dashboard/consumption";
 import { buildAnalyticsInsights } from "./analytics-insights-utils";
-
-function calculateSpencesByCategory(
-    consumptions: ReadConsumptionModel[]
-): CategoryValue[] {
-    const categories = new Map<string, number>();
-
-    consumptions.forEach((consumption) => {
-        const category = consumption.item.categoryName;
-
-        categories.set(
-            category,
-            (categories.get(category) ?? 0) + consumption.price
-        );
-    });
-
-    return Array.from(categories, ([category, value]) => ({
-        category,
-        value,
-    })).sort((a, b) => b.value - a.value);
-}
 
 export function calculateExperiencesByCategory(
     consumptions: ReadConsumptionModel[]
@@ -96,50 +76,9 @@ export function calculateSatisfactionByCategory(
 
 
 
-function calculateBuyAgainByCategory(
-    consumptions: ReadConsumptionModel[]
-): BuyAgainByCategoryModel[] {
-    const categories = new Map<
-        string,
-        {
-            yes: number;
-            no: number;
-        }
-    >();
-
-    consumptions.forEach((consumption) => {
-        const category = consumption.item.categoryName;
-
-        const current = categories.get(category) ?? {
-            yes: 0,
-            no: 0,
-        };
-
-        if (consumption.wouldBuyAgain) {
-            current.yes += 1;
-        } else {
-            current.no += 1;
-        }
-
-        categories.set(category, current);
-    });
-
-    return Array.from(categories, ([category, data]) => {
-        const total = data.yes + data.no;
-
-        return {
-            category,
-            yes: (data.yes / total) * 100,
-            no: (data.no / total) * 100,
-        };
-    });
-}
-
 function calculateInfluences(
     consumptions: ReadConsumptionModel[]
 ): InfluenceData[] {
-    if (consumptions.length === 0) return [];
-
     const influences = new Map<string, number>();
 
     consumptions.forEach((consumption) => {
@@ -197,40 +136,49 @@ function calculateInfluenceSatisfaction(
     })).sort((a, b) => b.rating - a.rating);
 }
 
-function combineSpendingAndSatisfaction(consumptions: ReadConsumptionModel[]): ExpensesByCategoryModel[] {
-    const categorySpending: CategoryValue[] =
-        calculateSpencesByCategory(consumptions);
+function combineSpendingAndSatisfaction(
+    consumptions: ReadConsumptionModel[]
+): ExpensesByCategoryModel[] {
+    const categories = new Map<
+        string,
+        {
+            totalSpent: number;
+            totalRating: number;
+            experiences: number;
+            repurchases: number;
+        }
+    >();
 
-    const experiencesByCategory: CategoryValue[] =
-        calculateExperiencesByCategory(consumptions);
+    consumptions.forEach((consumption) => {
+        const category = consumption.item.categoryName;
 
-    const satisfactionByCategory: CategoryValue[] =
-        calculateSatisfactionByCategory(consumptions);
-
-    const buyAgainRates: BuyAgainByCategoryModel[] = calculateBuyAgainByCategory(consumptions);
-
-    return categorySpending.map((spending) => {
-        const satisfaction = satisfactionByCategory.find(
-            (item) => item.category === spending.category
-        );
-
-        const experiences = experiencesByCategory.find(
-            (item) => item.category === spending.category
-        );
-
-        const buyAgainRate = buyAgainRates.find(
-            (item) => item.category === spending.category
-        );
-
-        return {
-            category: spending.category,
-            totalSpent: spending.value,
-            averageRating: satisfaction?.value ?? 0,
-            experiences: experiences?.value ?? 0,
-            wouldBuyAgain: buyAgainRate?.yes ?? 0,
-            wouldNotBuyAgain: buyAgainRate?.no ?? 0,
+        const current = categories.get(category) ?? {
+            totalSpent: 0,
+            totalRating: 0,
+            experiences: 0,
+            repurchases: 0,
         };
+
+        current.totalSpent += consumption.price;
+        current.totalRating += consumption.rating;
+        current.experiences += 1;
+
+        if (consumption.wouldBuyAgain) {
+            current.repurchases += 1;
+        }
+
+        categories.set(category, current);
     });
+
+    return Array.from(categories, ([category, data]) => ({
+        category,
+        totalSpent: data.totalSpent,
+        averageRating: data.totalRating / data.experiences,
+        experiences: data.experiences,
+        wouldBuyAgain: (data.repurchases / data.experiences) * 100,
+        wouldNotBuyAgain:
+            ((data.experiences - data.repurchases) / data.experiences) * 100,
+    })).sort((a, b) => b.totalSpent - a.totalSpent);
 }
 
 export function calculateSpendingSatisfactionOverTime(
